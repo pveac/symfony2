@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Заказы{% endblock %}
+
+{% block body %}
+    <h1>Заказы</h1>
+
+    <p><a href="{{ path('purchase_new') }}"><button type="button">Создать</button></a></p>
+
+    {% if purchases is empty %}
+        <p>Пусто</p>
+    {% else %}
+        <table>
+            <thead>
+            <tr>
+                <th>№</th>
+                <th>Клиент</th>
+                <th>Книги</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for purchase in purchases %}
+                <tr>
+                    <td>{{ purchase.id }}</td>
+                    <td>{{ purchase.client.name }}</td>
+                    <td>
+                        {% for book in purchase.books %}
+                            {{ book.title }}{% if not loop.last %}, {% endif %}
+                        {% endfor %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

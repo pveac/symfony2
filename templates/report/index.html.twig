@@ -1,0 +1,141 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Отчёты{% endblock %}
+
+{% block body %}
+    <h1>Отчёты</h1>
+
+    <form method="get" action="{{ path('report_index') }}">
+        <div>
+            <label for="type">Выберите отчёт</label>
+            <select id="type" name="type" onchange="this.form.submit()">
+                <option value="">-- Не выбран --</option>
+                <option value="clients" {% if type == 'clients' %}selected{% endif %}>
+                    1. Клиенты и количество заказов
+                </option>
+                <option value="purchases" {% if type == 'purchases' %}selected{% endif %}>
+                    2. Суммы заказов
+                </option>
+                <option value="top" {% if type == 'top' %}selected{% endif %}>
+                    3. Три самых жирных клиента
+                </option>
+                <option value="average" {% if type == 'average' %}selected{% endif %}>
+                    4. Средняя сумма
+                </option>
+                <option value="expensive" {% if type == 'expensive' %}selected{% endif %}>
+                    5. Самая дорогая книга
+                </option>
+            </select>
+        </div>
+    </form>
+
+    {% if type == 'clients' %}
+        <h2>Клиенты и количество заказов</h2>
+        {% if clients is empty %}
+            <p>Пусто</p>
+        {% else %}
+            <table>
+                <thead>
+                <tr>
+                    <th>Имя</th>
+                    <th>Почта</th>
+                    <th>Заказов</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for client in clients %}
+                    <tr>
+                        <td>{{ client.name }}</td>
+                        <td>{{ client.email }}</td>
+                        <td>{{ client.purchaseCount }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    {% elseif type == 'purchases' %}
+        <h2>Суммы заказов</h2>
+        {% if purchases is empty %}
+            <p>Пусто</p>
+        {% else %}
+            <table>
+                <thead>
+                <tr>
+                    <th>№ заказа</th>
+                    <th>Клиент</th>
+                    <th>Книги</th>
+                    <th>Сумма (руб.)</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for purchase in purchases %}
+                    <tr>
+                        <td>{{ purchase.id }}</td>
+                        <td>{{ purchase.clientName }}</td>
+                        <td>{{ purchase.books|join(', ') }}</td>
+                        <td>{{ purchase.total }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    {% elseif type == 'top' %}
+        <h2>Три самых жирных клиента</h2>
+        {% if topClients is empty %}
+            <p>Пусто</p>
+        {% else %}
+            <table>
+                <thead>
+                <tr>
+                    <th>Имя</th>
+                    <th>Почта</th>
+                    <th>Потрачено (руб.)</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for client in topClients %}
+                    <tr>
+                        <td>{{ client.name }}</td>
+                        <td>{{ client.email }}</td>
+                        <td>{{ client.totalSpent }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    {% elseif type == 'average' %}
+        <h2>Средняя сумма</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Средняя сумма (руб.)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>{{ averageTotal }}</td>
+            </tr>
+            </tbody>
+        </table>
+    {% elseif type == 'expensive' %}
+        <h2>Самая дорогая книга</h2>
+        {% if mostExpensiveBook is null %}
+            <p>Пусто</p>
+        {% else %}
+            <table>
+                <thead>
+                <tr>
+                    <th>Название</th>
+                    <th>Цена (руб.)</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>{{ mostExpensiveBook.title }}</td>
+                    <td>{{ mostExpensiveBook.price }}</td>
+                </tr>
+                </tbody>
+            </table>
+        {% endif %}
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Клиенты{% endblock %}
+
+{% block body %}
+    <h1>Клиенты</h1>
+
+    <p><a href="{{ path('client_new') }}"><button type="button">Создать</button></a></p>
+
+    {% if clients is empty %}
+        <p>Пусто</p>
+    {% else %}
+        <table>
+            <thead>
+            <tr>
+                <th>Имя</th>
+                <th>Почта</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for client in clients %}
+                <tr>
+                    <td>{{ client.name }}</td>
+                    <td>{{ client.email }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

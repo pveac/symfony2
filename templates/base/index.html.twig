@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block body %}
+    <h1>Книжный магазин</h1>
+
+    <ul>
+        <li><a href="{{ path('client_index') }}">Клиенты</a></li>
+        <li><a href="{{ path('book_index') }}">Книги</a></li>
+        <li><a href="{{ path('purchase_index') }}">Заказы</a></li>
+        <li><a href="{{ path('report_index') }}">Отчёты</a></li>
+    </ul>
+{% endblock %}
